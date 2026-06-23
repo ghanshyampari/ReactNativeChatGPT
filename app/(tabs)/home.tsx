@@ -18,7 +18,7 @@ export default function HomeScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>🤖 ChatGPT</Text>
+          <Text style={styles.headerTitle}>🤖 Google Gemini</Text>
         </View>
 
         <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
@@ -26,7 +26,7 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Welcome!</Text>
           <Text style={styles.description}>
-            Experience the power of AI conversations right at your fingertips. Our AI Chat App brings intelligent,
+            Experience the power of AI conversations right at your fingertips. Our Google Gemini Chat App brings intelligent,
             responsive, and engaging conversations to your mobile device.
           </Text>
         </View>
@@ -97,7 +97,7 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>💡 About</Text>
           <Text style={styles.description}>
-            This AI Chat App is built with React Native and powered by advanced AI technology. It demonstrates how
+            This Google Gemini Chat App is built with React Native and powered by Google's advanced Gemini AI technology. It demonstrates how
             modern mobile applications can seamlessly integrate AI capabilities to provide users with intelligent,
             responsive, and helpful virtual assistant experiences.
           </Text>
