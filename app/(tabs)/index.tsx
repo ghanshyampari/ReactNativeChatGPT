@@ -1,98 +1,161 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from "react";
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function ChatScreen() {
+  const [message, setMessage] = useState("");
 
-export default function HomeScreen() {
+  const messages = [
+    {
+      id: "1",
+      text: "Hello 👋 Welcome to AI Chat!",
+      sender: "ai",
+    },
+  ];
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={styles.keyboardAvoidingView}
+      >
+        <View style={styles.contentContainer}>
+          {/* Header */}
+          <View style={styles.header}>
+            <Text style={styles.headerTitle}>🤖 ChatGPT</Text>
+          </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+          {/* Messages */}
+          <FlatList
+            data={messages}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.chatContainer}
+            renderItem={({ item }) => (
+              <View
+                style={[
+                  styles.messageBubble,
+                  item.sender === "ai"
+                    ? styles.aiMessage
+                    : styles.userMessage,
+                ]}
+              >
+                <Text style={styles.messageText}>{item.text}</Text>
+              </View>
+            )}
+          />
+        </View>
+
+        {/* Input Area */}
+        <View style={styles.inputContainer}>
+          <TextInput
+            placeholder="Type a message..."
+            value={message}
+            onChangeText={setMessage}
+            style={styles.input}
+          />
+
+          <TouchableOpacity style={styles.sendButton}>
+            <Text style={styles.sendText}>Send</Text>
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#fcf4f5",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  keyboardAvoidingView: {
+    // backgroundColor: "#4f2328",
+    flex: 1,
+    marginBottom:-30
+    // justifyContent: 'space-between',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  contentContainer: {
+    flex: 1,
+  },
+
+  header: {
+    padding: 18,
+    backgroundColor: "#4F46E5",
+    alignItems: "center",
+  },
+
+  headerTitle: {
+    color: "#FFF",
+    fontSize: 22,
+    fontWeight: "bold",
+  },
+
+  chatContainer: {
+    padding: 15,
+    paddingBottom: 10,
+    flexGrow: 1,
+  },
+
+  messageBubble: {
+    maxWidth: "80%",
+    padding: 12,
+    borderRadius: 14,
+    marginBottom: 10,
+  },
+
+  aiMessage: {
+    backgroundColor: "#FFFFFF",
+    alignSelf: "flex-start",
+  },
+
+  userMessage: {
+    backgroundColor: "#4F46E5",
+    alignSelf: "flex-end",
+  },
+
+  messageText: {
+    fontSize: 16,
+  },
+
+  inputContainer: {
+    flexDirection: "row",
+    padding: 10,
+    paddingBottom: 10,
+    borderTopWidth: 1,
+    borderColor: "#E5E7EB",
+    backgroundColor: "#FFF",
+  },
+
+  input: {
+    flex: 1,
+    backgroundColor: "#F3F4F6",
+    borderRadius: 25,
+    paddingHorizontal: 15,
+    height: 50,
+  },
+
+  sendButton: {
+    marginLeft: 10,
+    backgroundColor: "#4F46E5",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 18,
+    borderRadius: 25,
+  },
+
+  sendText: {
+    color: "#FFF",
+    fontWeight: "bold",
   },
 });
