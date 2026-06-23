@@ -127,7 +127,7 @@ export default function ChatScreen() {
     const messageText = message; // Store message before clearing
 
     // Add user message
-    const userMessage = {
+    const userMessage: ChatMessage = {
       id: Date.now().toString(),
       text: messageText,
       sender: "user",
@@ -143,7 +143,7 @@ export default function ChatScreen() {
       const aiResponse = await generateResponse(messageText);
 
       // Add AI response
-      const aiMessage = {
+      const aiMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
         text: aiResponse,
         sender: "ai",
